@@ -20,12 +20,16 @@ button_exit = mc.Button(window, text='X', borderless=1, bg="#476EAE", width=50, 
 button_exit.grid(row=0, column=0, sticky="nw", padx=(30,100), pady=20)
 
 # Column 1: Text area (fixed width, height)
-text_area = Text(window, width=30, height=30, bg="#476EAE", fg="#FFFFFF", bd=0, highlightthickness=0,font=("Arial", 20),wrap='word',insertbackground="#FFFFFF")
+text_area = Text(window, width=30, height=24, bg="#476EAE", fg="#FFFFFF", bd=0, highlightthickness=0,font=("Arial", 20),wrap='word',insertbackground="#FFFFFF")
 text_area.grid(row=0, column=1, sticky="n", padx=300, pady=60)
 
 # Column 2: Timer label
 label1 = Label(window, text=seconds, font=("Arial", 18), bg="#476EAE", fg="white")
 label1.grid(row=0, column=2, sticky="ne", padx=(100,30), pady=20)
+
+# Column 1, Row 1: Word Counter
+word_label=Label(window,text='0 words', font=("Arial", 18), bg="#476EAE", fg="white")
+word_label.grid(column=1,row=1)
 
 
 #####Functions
@@ -75,6 +79,7 @@ def fade_bg(start_color="#476EAE", end_color="#FF0000", duration=3000):
         window.config(bg=color)
         text_area.config(bg=color)
         label1.config(bg=color)
+        word_label.config(bg=color)
         fade_after_id = window.after(delay, lambda: step(i+1))
 
     step()
@@ -98,6 +103,7 @@ def restart():
     window.config(bg='#476EAE')
     text_area.config(bg='#476EAE')
     label1.config(bg='#476EAE')
+    word_label.config(bg='#476EAE')
     label1.config(text=seconds)
     
     
@@ -125,7 +131,11 @@ def countdown():
 def start_timer(event):
     
     global timer_started, seconds, fade_started, fade_after_id
-  
+    
+    content = text_area.get("1.0", "end-1c")
+    count=len(content.split())
+    word_label.config(text=f'{count} words')
+    
     if event.char!=' ' and event.keysym!='BackSpace':
         seconds=6
         if fade_after_id :
@@ -134,6 +144,7 @@ def start_timer(event):
         window.config(bg='#476EAE')
         text_area.config(bg='#476EAE')
         label1.config(bg='#476EAE')
+        word_label.config(bg='#476EAE')
         fade_started=False
     
     if not timer_started:
